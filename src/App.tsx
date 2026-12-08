@@ -147,6 +147,22 @@ export function App() {
     [stretches, evalMap, filters, userCoords]
   );
 
+  // Mantener siempre visibles los vedados/refugios en el mapa aunque se busque o filtre,
+  // salvo que el usuario active explícitamente "Ocultar refugios y vedados".
+  const mapFeatures = useMemo(() => {
+    if (filters.hideVedados) return filteredStretches;
+    const seen = new Set(filteredStretches.map((f) => f.properties.id));
+    const out = [...filteredStretches];
+    for (const f of stretches) {
+      if (seen.has(f.properties.id)) continue;
+      if (filters.ccaaId !== 'all' && f.properties.ccaaId !== filters.ccaaId) continue;
+      if (evalMap.get(f.properties.id)?.status === 'vedado') {
+        out.push(f);
+      }
+    }
+    return out;
+  }, [filteredStretches, stretches, evalMap, filters.hideVedados, filters.ccaaId]);
+
   const openTroutCount = useMemo(() => {
     let n = 0;
     for (const f of stretches) {
@@ -260,7 +276,11 @@ export function App() {
             setDateMode('weekend');
           }}
           onSelectStretchFromSearch={(feat) => {
-            setFilters({ ...filters, onlyTrout: feat.properties.isTroutWater ? filters.onlyTrout : false });
+            setFilters({
+              ...filters,
+              search: '',
+              onlyTrout: feat.properties.isTroutWater ? filters.onlyTrout : false,
+            });
             handleSelectOnMap(feat);
           }}
           onZoomToStretches={handleZoomToStretches}
@@ -271,7 +291,8 @@ export function App() {
       <main className="h-full w-full">
         <div className={tab === 'mapa' ? 'h-full w-full' : 'hidden'}>
           <FishingMap
-            features={filteredStretches}
+            features={mapFeatures}
+            matchCount={filteredStretches.length}
             evalMap={evalMap}
             selectedId={selectedId}
             flyTo={flyTo}

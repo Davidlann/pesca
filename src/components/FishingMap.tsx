@@ -8,6 +8,7 @@ type BasemapId = 'ign' | 'topo' | 'sat' | 'osm';
 
 interface FishingMapProps {
   features: FishingStretchFeature[];
+  matchCount?: number;
   evalMap: Map<string, StretchEvaluation>;
   selectedId: string | null;
   flyTo: { center: [number, number]; zoom?: number; ts: number } | null;
@@ -179,6 +180,7 @@ function formatMapLabel(props: FishingStretchFeature['properties']): {
 
 export function FishingMap({
   features,
+  matchCount,
   evalMap,
   selectedId,
   flyTo,
@@ -764,7 +766,7 @@ export function FishingMap({
         <div className="pointer-events-auto inline-flex items-center gap-2 rounded-full border border-slate-200/90 bg-white/95 px-3 py-1.5 text-xs font-semibold text-slate-800 shadow-md backdrop-blur-md">
           <span className="h-2 w-2 rounded-full bg-emerald-500" />
           <span>
-            {features.length.toLocaleString('es-ES')} tramos ·{' '}
+            {(matchCount ?? features.length).toLocaleString('es-ES')} tramos ·{' '}
             <span className="text-emerald-700">{openCount.toLocaleString('es-ES')} abiertos</span>
           </span>
         </div>
