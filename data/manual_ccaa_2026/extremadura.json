@@ -1,0 +1,182 @@
+[
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-5.690, 40.255], [-5.752, 40.222], [-5.805, 40.195], [-5.940, 40.115], [-6.085, 40.032]] },
+    "properties": {
+      "id": "ext-jerte-01",
+      "code": "EXT-JERTE-01",
+      "name": "Río Jerte · Tornavacas - Cabezuela - Plasencia",
+      "river": "Río Jerte",
+      "ccaaId": "extremadura",
+      "ccaaName": "Extremadura",
+      "province": "Cáceres",
+      "basin": "Tajo",
+      "category": "libre",
+      "categoryCode": "ZT",
+      "categoryLabel": "Tramo Truchero (Extremadura)",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre con licencia de Extremadura o Licencia Interautonómica (cotos locales señalizados aparte).",
+      "permitUrl": "https://extremambiente.juntaex.es/",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca artificial y cucharilla sin muerte en tramos sin muerte",
+      "baitsSM": "Mosca artificial y cucharilla de un anzuelo sin arponcillo",
+      "upperLimit": "Tornavacas",
+      "lowerLimit": "Embalse de Plasencia",
+      "lengthKm": 42.0,
+      "periods": [
+        {
+          "label": "Temporada truchera Extremadura",
+          "startDate": "2026-03-01",
+          "endDate": "2026-07-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "1 de marzo - 31 de julio"
+        }
+      ],
+      "notes": "Gargantas laterales pueden estar vedadas como refugios de freza.",
+      "officialInfoUrl": "https://extremambiente.juntaex.es/"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-5.605, 40.145], [-5.612, 40.120], [-5.625, 40.085]] },
+    "properties": {
+      "id": "ext-vera-cuartos",
+      "code": "EXT-VERA-01",
+      "name": "Garganta de Cuartos · Losar de la Vera",
+      "river": "Garganta de Cuartos",
+      "ccaaId": "extremadura",
+      "ccaaName": "Extremadura",
+      "province": "Cáceres",
+      "basin": "Tajo",
+      "category": "coto_sin_muerte",
+      "categoryCode": "COTO-SM",
+      "categoryLabel": "Garganta Truchera de La Vera",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Cotos de La Vera requieren permiso de la Junta de Extremadura.",
+      "permitUrl": "https://extremambiente.juntaex.es/",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca o cucharilla de 1 anzuelo sin arponcillo",
+      "baitsSM": "Mosca o cucharilla de 1 anzuelo sin arponcillo",
+      "upperLimit": "Cabecera de Gredos",
+      "lowerLimit": "Puente de Cuartos (Losar de la Vera)",
+      "lengthKm": 8.5,
+      "periods": [
+        {
+          "label": "Temporada truchera",
+          "startDate": "2026-03-01",
+          "endDate": "2026-07-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "1 de marzo - 31 de julio"
+        }
+      ],
+      "notes": "Aguas cristalinas de la vertiente sur de Gredos.",
+      "officialInfoUrl": "https://extremambiente.juntaex.es/"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-5.860, 40.275], [-5.905, 40.258], [-5.965, 40.245]] },
+    "properties": {
+      "id": "ext-ambroz-01",
+      "code": "EXT-AMB-01",
+      "name": "Río Ambroz · Hervás - Aldeanueva del Camino",
+      "river": "Río Ambroz",
+      "ccaaId": "extremadura",
+      "ccaaName": "Extremadura",
+      "province": "Cáceres",
+      "basin": "Tajo",
+      "category": "libre",
+      "categoryCode": "ZT",
+      "categoryLabel": "Garganta Truchera",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre con licencia de Extremadura o Interautonómica.",
+      "permitUrl": "https://extremambiente.juntaex.es/",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales sin arponcillo",
+      "baitsSM": "Artificiales sin arponcillo",
+      "upperLimit": "Hervás",
+      "lowerLimit": "Aldeanueva del Camino",
+      "lengthKm": 11.0,
+      "periods": [
+        {
+          "label": "Temporada truchera",
+          "startDate": "2026-03-01",
+          "endDate": "2026-07-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "1 de marzo - 31 de julio"
+        }
+      ],
+      "notes": "Valle del Ambroz.",
+      "officialInfoUrl": "https://extremambiente.juntaex.es/"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-5.535, 39.005], [-5.460, 39.020], [-5.390, 39.015]] },
+    "properties": {
+      "id": "ext-orellana-emb",
+      "code": "EXT-ORE-01",
+      "name": "Embalse de Orellana · Aguas No Trucheras (Bass/Lucio/Carpa)",
+      "river": "Embalse de Orellana",
+      "ccaaId": "extremadura",
+      "ccaaName": "Extremadura",
+      "province": "Badajoz",
+      "basin": "Guadiana",
+      "category": "libre",
+      "categoryCode": "AAL-NT",
+      "categoryLabel": "Embalse Aguas No Trucheras",
+      "isTroutWater": false,
+      "modality": "mixto",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Licencia de Extremadura o Interautonómica. Navegación requiere declaración responsable en la CHG.",
+      "permitUrl": "https://extremambiente.juntaex.es/",
+      "minSizeCm": null,
+      "dailyQuota": null,
+      "baits": "Señuelos artificiales y cebos autorizados en aguas no trucheras",
+      "baitsSM": "Artificiales",
+      "upperLimit": "Cogolludo / Puebla de Alcocer",
+      "lowerLimit": "Presa de Orellana",
+      "lengthKm": 14.5,
+      "periods": [
+        {
+          "label": "Todo el año (ciprínidos y depredadores)",
+          "startDate": "2026-01-01",
+          "endDate": "2026-12-31",
+          "modality": "mixto",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysCM": true,
+          "rawPeriod": "Todo el año (respetar vedas específicas en época de freza si las hubiera)"
+        }
+      ],
+      "notes": "Referente nacional para black bass, lucio y carpa.",
+      "officialInfoUrl": "https://extremambiente.juntaex.es/"
+    }
+  }
+]

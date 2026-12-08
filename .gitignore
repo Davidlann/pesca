@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & caches
+dist/
+.vite/
+tsconfig.tsbuildinfo
+
+# Python cache
+scripts/__pycache__/
+*.pyc
+
+# Environment
+.env
+.env.*
+
+# OS
+.DS_Store
+Thumbs.db

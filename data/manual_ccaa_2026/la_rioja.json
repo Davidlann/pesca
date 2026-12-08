@@ -1,0 +1,182 @@
+[
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-2.765, 42.260], [-2.758, 42.298], [-2.750, 42.335], [-2.742, 42.375], [-2.735, 42.416]] },
+    "properties": {
+      "id": "rio-najerilla-01",
+      "code": "RIO-NAJ-01",
+      "name": "Río Najerilla · Anguiano - Nájera",
+      "river": "Río Najerilla",
+      "ccaaId": "la_rioja",
+      "ccaaName": "La Rioja",
+      "province": "La Rioja",
+      "basin": "Ebro",
+      "category": "coto",
+      "categoryCode": "COTO",
+      "categoryLabel": "Cotos y Tramos Trucheros (Orden AGM/6/2026)",
+      "isTroutWater": true,
+      "modality": "mixto",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Requiere licencia de La Rioja (no válida interautonómica) + permiso diario en cotos.",
+      "permitUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca/pesca/cotos-pesca",
+      "minSizeCm": 23,
+      "dailyQuota": 3,
+      "baits": "Artificiales autorizados (sin arponcillo en zonas SM)",
+      "baitsSM": "Mosca o cucharilla de 1 anzuelo sin arponcillo",
+      "upperLimit": "Anguiano",
+      "lowerLimit": "Nájera",
+      "lengthKm": 21.5,
+      "periods": [
+        {
+          "label": "Temporada general La Rioja (Orden AGM/6/2026)",
+          "startDate": "2026-03-29",
+          "endDate": "2026-08-31",
+          "modality": "mixto",
+          "allowedDaysSM": [0, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [0, 2, 3, 4, 5, 6],
+          "holidaysCM": true,
+          "rawPeriod": "29 de marzo - 31 de agosto (lunes no festivos inhábiles en la mayoría de cotos)"
+        }
+      ],
+      "notes": "Talla mínima general 23 cm en 2026 (21 cm en tramos concretos). Examen del pescador exigido para primera licencia en La Rioja.",
+      "officialInfoUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-3.015, 42.326], [-2.998, 42.355], [-2.985, 42.385], [-2.968, 42.415], [-2.952, 42.442]] },
+    "properties": {
+      "id": "rio-oja-sm",
+      "code": "RIO-OJA-SM",
+      "name": "Río Oja · Ezcaray - Santo Domingo",
+      "river": "Río Oja",
+      "ccaaId": "la_rioja",
+      "ccaaName": "La Rioja",
+      "province": "La Rioja",
+      "basin": "Ebro",
+      "category": "libre",
+      "categoryCode": "AAL-SM",
+      "categoryLabel": "Tramo Truchero Sin Muerte",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre con licencia de La Rioja.",
+      "permitUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca/pesca/cotos-pesca",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales de 1 anzuelo sin arponcillo",
+      "baitsSM": "Artificiales de 1 anzuelo sin arponcillo",
+      "upperLimit": "Ezcaray",
+      "lowerLimit": "Santo Domingo de la Calzada",
+      "lengthKm": 16.0,
+      "periods": [
+        {
+          "label": "Temporada trucha La Rioja",
+          "startDate": "2026-03-29",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "29 de marzo - 31 de agosto"
+        }
+      ],
+      "notes": "Consultar tramos de cabecera con apertura retrasada en abril/mayo.",
+      "officialInfoUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-2.675, 42.115], [-2.642, 42.165], [-2.610, 42.215], [-2.555, 42.270], [-2.495, 42.325]] },
+    "properties": {
+      "id": "rio-iregua-01",
+      "code": "RIO-IRE-01",
+      "name": "Río Iregua · Villoslada - Torrecilla - Islallana",
+      "river": "Río Iregua",
+      "ccaaId": "la_rioja",
+      "ccaaName": "La Rioja",
+      "province": "La Rioja",
+      "basin": "Ebro",
+      "category": "coto_sin_muerte",
+      "categoryCode": "COTO-SM",
+      "categoryLabel": "Coto / Tramo de Cameros",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Cotos de Lumbreras/Villoslada requieren permiso diario + licencia riojana.",
+      "permitUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca/pesca/cotos-pesca",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca y artificiales sin muerte",
+      "baitsSM": "Mosca y artificiales sin muerte",
+      "upperLimit": "Villoslada de Cameros",
+      "lowerLimit": "Islallana",
+      "lengthKm": 30.2,
+      "periods": [
+        {
+          "label": "Periodo trucha",
+          "startDate": "2026-03-29",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "29 de marzo - 31 de agosto"
+        }
+      ],
+      "notes": "Sierra de Cebollera y Tierra de Cameros.",
+      "officialInfoUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-2.425, 42.230], [-2.420, 42.260], [-2.415, 42.290], [-2.405, 42.325]] },
+    "properties": {
+      "id": "rio-leza-01",
+      "code": "RIO-LEZ-01",
+      "name": "Río Leza · Soto en Cameros - Cañón del Leza",
+      "river": "Río Leza",
+      "ccaaId": "la_rioja",
+      "ccaaName": "La Rioja",
+      "province": "La Rioja",
+      "basin": "Ebro",
+      "category": "libre",
+      "categoryCode": "AAL",
+      "categoryLabel": "Tramo Libre Truchero",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre con licencia de La Rioja.",
+      "permitUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca/pesca/cotos-pesca",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales sin arponcillo",
+      "baitsSM": "Artificiales sin arponcillo",
+      "upperLimit": "Soto en Cameros",
+      "lowerLimit": "Leza de Río Leza",
+      "lengthKm": 12.0,
+      "periods": [
+        {
+          "label": "Temporada general",
+          "startDate": "2026-03-29",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "29 de marzo - 31 de agosto"
+        }
+      ],
+      "notes": "Caudal sensible en estiaje estival.",
+      "officialInfoUrl": "https://www.larioja.org/medio-ambiente/es/caza-pesca"
+    }
+  }
+]

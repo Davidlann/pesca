@@ -1,0 +1,92 @@
+[
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-1.785, 38.232], [-1.730, 38.242], [-1.675, 38.238]] },
+    "properties": {
+      "id": "mur-segura-calasparra",
+      "code": "MUR-SEG-01",
+      "name": "Río Segura · Cañaverosa - Calasparra (Tramo Alto)",
+      "river": "Río Segura",
+      "ccaaId": "murcia",
+      "ccaaName": "Región de Murcia",
+      "province": "Murcia",
+      "basin": "Segura",
+      "category": "libre",
+      "categoryCode": "MUR-R",
+      "categoryLabel": "Tramo Fluvial Regulado (Orden 2026)",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Licencia de la Región de Murcia o Licencia Interautonómica.",
+      "permitUrl": "https://www.carm.es/",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales sin muerte para especies autóctonas",
+      "baitsSM": "Artificiales sin arponcillo",
+      "upperLimit": "Salida Embalse del Cenajo / Cañaverosa",
+      "lowerLimit": "Calasparra",
+      "lengthKm": 12.0,
+      "periods": [
+        {
+          "label": "Periodo hábil 2026",
+          "startDate": "2026-03-15",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "15 de marzo - 31 de agosto (captura y suelta en tramos trucheros)"
+        }
+      ],
+      "notes": "Respetar zonas de reserva natural de Sotos y Bosques de Ribera de Cañaverosa.",
+      "officialInfoUrl": "https://www.carm.es/"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-1.785, 38.365], [-1.745, 38.368], [-1.705, 38.362]] },
+    "properties": {
+      "id": "mur-cenajo-emb",
+      "code": "MUR-CEN-EMB",
+      "name": "Embalse del Cenajo · Ciprínidos y Black Bass",
+      "river": "Embalse del Cenajo",
+      "ccaaId": "murcia",
+      "ccaaName": "Región de Murcia",
+      "province": "Murcia / Albacete",
+      "basin": "Segura",
+      "category": "libre",
+      "categoryCode": "EMB",
+      "categoryLabel": "Embalse Aguas No Trucheras",
+      "isTroutWater": false,
+      "modality": "mixto",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Válida Licencia Interautonómica (BOE-A-2026-5597) en ambas márgenes (Murcia y Castilla-La Mancha), o licencia autonómica correspondiente.",
+      "permitUrl": "https://www.carm.es/",
+      "minSizeCm": null,
+      "dailyQuota": null,
+      "baits": "Artificiales y cebos autorizados en embalses",
+      "baitsSM": "Artificiales",
+      "upperLimit": "Cola del embalse",
+      "lowerLimit": "Presa del Cenajo",
+      "lengthKm": 8.5,
+      "periods": [
+        {
+          "label": "Todo el año (no truchero)",
+          "startDate": "2026-01-01",
+          "endDate": "2026-12-31",
+          "modality": "mixto",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysCM": true,
+          "rawPeriod": "Todo el año (embalse compartido entre Murcia y Castilla-La Mancha)"
+        }
+      ],
+      "notes": "Embalse limítrofe con Albacete; comprobar orilla en la que pescas.",
+      "officialInfoUrl": "https://www.carm.es/"
+    }
+  }
+]

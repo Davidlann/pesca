@@ -1,0 +1,182 @@
+[
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-2.845, 37.985], [-2.872, 38.005], [-2.905, 38.020]] },
+    "properties": {
+      "id": "and-borosa-coto",
+      "code": "AND-JA-BOR",
+      "name": "Río Borosa y Alto Guadalquivir · Cazorla (Captura y Suelta)",
+      "river": "Río Borosa",
+      "ccaaId": "andalucia",
+      "ccaaName": "Andalucía",
+      "province": "Jaén",
+      "basin": "Guadalquivir",
+      "category": "coto_sin_muerte",
+      "categoryCode": "COTO-TC",
+      "categoryLabel": "Coto de Trucha · Captura y Suelta (Andalucía)",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Válida Licencia Interautonómica (BOE-A-2026-5597) o licencia de Andalucía (con NIR previo) + permiso diario de coto.",
+      "permitUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca artificial o cucharilla de 1 anzuelo sin arponcillo",
+      "baitsSM": "Mosca artificial o cucharilla de 1 anzuelo sin arponcillo",
+      "upperLimit": "Cerrada de Elías",
+      "lowerLimit": "Confluencia con el Guadalquivir",
+      "lengthKm": 7.5,
+      "periods": [
+        {
+          "label": "Temporada alta montaña / Cazorla",
+          "startDate": "2026-05-01",
+          "endDate": "2026-10-15",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "1 de mayo - 15 de octubre (lunes inhábil en cotos salvo festivo)"
+        }
+      ],
+      "notes": "En toda Andalucía la trucha común es exclusivamente sin muerte.",
+      "officialInfoUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-2.545, 38.105], [-2.535, 38.112], [-2.522, 38.118]] },
+    "properties": {
+      "id": "and-anchuricas-emb",
+      "code": "AND-JA-ANC",
+      "name": "Embalse de Anchuricas · Santiago-Pontones",
+      "river": "Río Segura / Embalse de Anchuricas",
+      "ccaaId": "andalucia",
+      "ccaaName": "Andalucía",
+      "province": "Jaén",
+      "basin": "Segura",
+      "category": "coto_sin_muerte",
+      "categoryCode": "EMB-TC",
+      "categoryLabel": "Aguas Trucheras (Resolución 2026)",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Licencia Interautonómica o de Andalucía (con NIR previo) y permiso según resolución 2026.",
+      "permitUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales con anzuelo único sin muerte",
+      "baitsSM": "Artificiales con anzuelo único sin muerte",
+      "upperLimit": "Cola del embalse",
+      "lowerLimit": "Presa de Anchuricas",
+      "lengthKm": 3.2,
+      "periods": [
+        {
+          "label": "Temporada 2026",
+          "startExpr": "Segundo domingo de marzo",
+          "endDate": "2026-09-30",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "2.º domingo de marzo - 30 de septiembre (captura y suelta)"
+        }
+      ],
+      "notes": "Regulación específica actualizada en la campaña 2026.",
+      "officialInfoUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-3.425, 37.135], [-3.475, 37.132], [-3.535, 37.138]] },
+    "properties": {
+      "id": "and-genil-granada",
+      "code": "AND-GR-GEN",
+      "name": "Alto Genil · Güéjar Sierra (Sierra Nevada)",
+      "river": "Río Genil",
+      "ccaaId": "andalucia",
+      "ccaaName": "Andalucía",
+      "province": "Granada",
+      "basin": "Guadalquivir",
+      "category": "libre",
+      "categoryCode": "AT-CyS",
+      "categoryLabel": "Aguas Trucheras · Captura y Suelta",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre con Licencia Interautonómica (BOE-A-2026-5597) o licencia de Andalucía (con NIR previo).",
+      "permitUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca artificial y cucharilla sin arponcillo",
+      "baitsSM": "Mosca artificial y cucharilla sin arponcillo",
+      "upperLimit": "Límite Parque Nacional Sierra Nevada",
+      "lowerLimit": "Embalse de Canales",
+      "lengthKm": 9.8,
+      "periods": [
+        {
+          "label": "Temporada Sierra Nevada",
+          "startDate": "2026-05-01",
+          "endDate": "2026-10-15",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "1 de mayo - 15 de octubre (trucha común sin muerte)"
+        }
+      ],
+      "notes": "Trucha común de captura y suelta obligatoria.",
+      "officialInfoUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-5.465, 36.762], [-5.485, 36.745], [-5.508, 36.728]] },
+    "properties": {
+      "id": "and-majaceite-cadiz",
+      "code": "AND-CA-MAJ",
+      "name": "Río Majaceite · Benamahoma - El Bosque (Grazalema)",
+      "river": "Río Majaceite",
+      "ccaaId": "andalucia",
+      "ccaaName": "Andalucía",
+      "province": "Cádiz",
+      "basin": "Guadalete-Barbate",
+      "category": "coto_sin_muerte",
+      "categoryCode": "COTO-SM",
+      "categoryLabel": "Coto Truchero Sin Muerte",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": true,
+      "permitType": "coto",
+      "permitInfo": "Permiso de coto de Andalucía + Licencia Interautonómica o licencia andaluza.",
+      "permitUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales de 1 anzuelo sin arponcillo",
+      "baitsSM": "Artificiales de 1 anzuelo sin arponcillo",
+      "upperLimit": "Benamahoma",
+      "lowerLimit": "El Bosque",
+      "lengthKm": 5.4,
+      "periods": [
+        {
+          "label": "Temporada trucha",
+          "startExpr": "Segundo domingo de marzo",
+          "endDate": "2026-09-30",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "2.º domingo de marzo - 30 de septiembre"
+        }
+      ],
+      "notes": "Población truchera más meridional de la península en el Parque Natural Sierra de Grazalema.",
+      "officialInfoUrl": "https://www.juntadeandalucia.es/medioambiente/portal/areas-tematicas/caza-y-pesca-continental"
+    }
+  }
+]

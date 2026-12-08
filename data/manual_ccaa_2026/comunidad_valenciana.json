@@ -1,0 +1,137 @@
+[
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-1.285, 40.065], [-1.275, 40.035], [-1.262, 39.995]] },
+    "properties": {
+      "id": "val-turia-ademuz",
+      "code": "VAL-TUR-01",
+      "name": "Río Turia · Rincón de Ademuz (Torrebaja - Castielfabib)",
+      "river": "Río Turia",
+      "ccaaId": "comunidad_valenciana",
+      "ccaaName": "Comunidad Valenciana",
+      "province": "Valencia",
+      "basin": "Júcar",
+      "category": "coto_sin_muerte",
+      "categoryCode": "ZT-SM",
+      "categoryLabel": "Aguas Trucheras · Sin Muerte (DOGV 2026)",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Acceso libre en tramos libres con licencia valenciana o Interautonómica (tramos acotados requieren permiso).",
+      "permitUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca artificial y cucharilla sin arponcillo",
+      "baitsSM": "Mosca artificial y cucharilla sin arponcillo",
+      "upperLimit": "Límite con Teruel (Mas de Jacinto)",
+      "lowerLimit": "Casas Bajas",
+      "lengthKm": 12.2,
+      "periods": [
+        {
+          "label": "Temporada truchera 2026",
+          "startExpr": "Tercer domingo de marzo",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "3.er domingo de marzo (15 mar) - 31 de agosto"
+        }
+      ],
+      "notes": "Trucha común en régimen sin muerte.",
+      "officialInfoUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-0.535, 40.072], [-0.485, 40.060], [-0.450, 40.055]] },
+    "properties": {
+      "id": "val-mijares-montanejos",
+      "code": "VAL-MIJ-01",
+      "name": "Río Mijares · Montanejos - Cirat",
+      "river": "Río Mijares",
+      "ccaaId": "comunidad_valenciana",
+      "ccaaName": "Comunidad Valenciana",
+      "province": "Castellón",
+      "basin": "Júcar",
+      "category": "libre",
+      "categoryCode": "ZT-SM",
+      "categoryLabel": "Tramo Truchero Sin Muerte",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Licencia de C. Valenciana o Interautonómica.",
+      "permitUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Artificiales de 1 anzuelo sin arponcillo",
+      "baitsSM": "Artificiales de 1 anzuelo sin arponcillo",
+      "upperLimit": "Presa de Arenós",
+      "lowerLimit": "Cirat",
+      "lengthKm": 9.8,
+      "periods": [
+        {
+          "label": "Temporada truchera 2026",
+          "startExpr": "Tercer domingo de marzo",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "15 de marzo - 31 de agosto"
+        }
+      ],
+      "notes": "Aguas frescas bajo el embalse de Arenós.",
+      "officialInfoUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental"
+    }
+  },
+  {
+    "type": "Feature",
+    "geometry": { "type": "LineString", "coordinates": [[-0.700, 39.918], [-0.665, 39.905], [-0.615, 39.895]] },
+    "properties": {
+      "id": "val-palancia-bejis",
+      "code": "VAL-PAL-01",
+      "name": "Alto Palancia · Bejís - Teresa",
+      "river": "Río Palancia",
+      "ccaaId": "comunidad_valenciana",
+      "ccaaName": "Comunidad Valenciana",
+      "province": "Castellón",
+      "basin": "Júcar",
+      "category": "libre",
+      "categoryCode": "ZT-SM",
+      "categoryLabel": "Tramo Truchero de Cabecera",
+      "isTroutWater": true,
+      "modality": "sin_muerte",
+      "needsPermit": false,
+      "permitType": "libre",
+      "permitInfo": "Licencia valenciana o Interautonómica.",
+      "permitUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental",
+      "minSizeCm": null,
+      "dailyQuota": 0,
+      "baits": "Mosca artificial sin muerte",
+      "baitsSM": "Mosca artificial sin muerte",
+      "upperLimit": "Bejís",
+      "lowerLimit": "Teresa",
+      "lengthKm": 8.0,
+      "periods": [
+        {
+          "label": "Temporada truchera 2026",
+          "startExpr": "Tercer domingo de marzo",
+          "endDate": "2026-08-31",
+          "modality": "sin_muerte",
+          "allowedDaysSM": [0, 1, 2, 3, 4, 5, 6],
+          "holidaysSM": true,
+          "allowedDaysCM": [],
+          "holidaysCM": false,
+          "rawPeriod": "15 de marzo - 31 de agosto"
+        }
+      ],
+      "notes": "Cabecera truchera de Castellón.",
+      "officialInfoUrl": "https://agroambient.gva.es/es/web/biodiversidad/pesca-continental"
+    }
+  }
+]
