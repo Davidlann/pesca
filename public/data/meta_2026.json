@@ -1,6 +1,6 @@
 {
   "year": 2026,
-  "generatedAt": "2026-12-08T20:31:09.723959+00:00",
+  "generatedAt": "2026-12-08T21:18:41.308134+00:00",
   "totalStretches": 3708,
   "troutStretches": 2623,
   "holidays": {
@@ -85,8 +85,8 @@
       "name": "Castilla-La Mancha",
       "coverageType": "gis_oficial",
       "normativa2026": "Orden 20/2026, de 4 de febrero (Vedas de Pesca de Castilla-La Mancha 2026)",
-      "boletinUrl": "https://www.castillalamancha.es/temas/medio-natural",
-      "permisosUrl": "https://www.castillalamancha.es/temas/medio-natural",
+      "boletinUrl": "https://cazaypesca.castillalamancha.es/pesca/normativa",
+      "permisosUrl": "https://cazaypesca.castillalamancha.es/licencias",
       "interautonomicaValida": true,
       "resumenGeneral2026": "Aguas trucheras baja montaña: 1 de abril a 30 de septiembre (solo sin muerte, anzuelo sin arponcillo). Alta montaña: 1 de mayo a 15 de octubre (solo sin muerte). Cotos intensivos y especiales con fechas propias. Adherida a la Licencia Interautonómica (BOE-A-2026-5597).",
       "diasInhabilesGenerales": "En aguas libres todos los días dentro de periodo; algunos cotos cierran lunes no festivos.",

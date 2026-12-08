@@ -397,7 +397,7 @@ export function filterStretches(
 
     if (filters.hideVedados && status === 'vedado') return false;
     if (filters.onlyOpen && !isStatusOpen(status)) return false;
-    if (filters.onlyTrout && !p.isTroutWater) return false;
+    if (filters.onlyTrout && !p.isTroutWater && status !== 'vedado') return false;
     if (filters.ccaaId && filters.ccaaId !== 'all' && p.ccaaId !== filters.ccaaId) return false;
 
     if (filters.permitFilter === 'free_only' && p.needsPermit) return false;

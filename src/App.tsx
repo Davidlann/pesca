@@ -40,7 +40,7 @@ const DEFAULT_FILTERS: FilterState = {
   categoryFilter: 'all',
   baitFilter: 'all',
   maxDistanceKm: null,
-  hideVedados: true,
+  hideVedados: false,
 };
 
 function computeBounds(list: FishingStretchFeature[]): [[number, number], [number, number]] | null {

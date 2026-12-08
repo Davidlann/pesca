@@ -275,4 +275,51 @@ describe('weekend evaluation and filtering', () => {
     expect(ev.dayBreakdown?.[3].status).toBe('closed_weekday'); // Thu
     expect(ev.dayBreakdown?.[4].status).toBe('open_sm'); // Fri 10 Jul
   });
+
+  it('keeps vedados visible when onlyTrout is true unless hideVedados or onlyOpen is set', () => {
+    const taravilla = makeStretch({
+      id: 'clm-vd-100',
+      name: 'Vedado · Laguna de Taravilla',
+      category: 'vedado',
+      categoryCode: 'VD',
+      isTroutWater: false,
+      modality: 'vedado',
+      needsPermit: true,
+      permitType: 'prohibido',
+      periods: [],
+    });
+    const features: FishingStretchFeature[] = [
+      {
+        type: 'Feature',
+        geometry: { type: 'LineString', coordinates: [[-1.975, 40.65], [-1.974, 40.651]] },
+        properties: taravilla,
+      },
+    ];
+    const evalMap = new Map<string, StretchEvaluation>([
+      ['clm-vd-100', evaluateStretchOnDate(taravilla, '2026-05-10', HOLIDAYS)],
+    ]);
+
+    const baseFilters: FilterState = {
+      search: '',
+      ccaaId: 'all',
+      onlyOpen: false,
+      onlyTrout: true,
+      permitFilter: 'all',
+      modalityFilter: 'all',
+      categoryFilter: 'all',
+      baitFilter: 'all',
+      maxDistanceKm: null,
+      hideVedados: false,
+    };
+
+    expect(filterStretches(features, evalMap, baseFilters, null).map((r) => r.properties.id)).toEqual([
+      'clm-vd-100',
+    ]);
+    expect(
+      filterStretches(features, evalMap, { ...baseFilters, hideVedados: true }, null)
+    ).toHaveLength(0);
+    expect(
+      filterStretches(features, evalMap, { ...baseFilters, onlyOpen: true }, null)
+    ).toHaveLength(0);
+  });
 });

@@ -50,7 +50,7 @@ export function TopSearchBar({
     filters.baitFilter !== 'all',
     filters.permitFilter !== 'all',
     filters.maxDistanceKm !== null,
-    !filters.hideVedados,
+    filters.hideVedados,
   ].filter(Boolean).length;
 
   let dateLabel = `Simular · ${formatDateShortEs(selectedDate)}`;

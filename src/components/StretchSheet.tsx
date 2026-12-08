@@ -481,7 +481,7 @@ export function StretchSheet({
                 >
                   <ExternalLink className="h-3 w-3 text-slate-500" />
                   {stretch.sourceType === 'gis_oficial'
-                    ? 'Ver visor cartográfico oficial'
+                    ? 'Portal cartográfico CCAA'
                     : 'Boletín oficial CCAA'}
                 </a>
               )}

@@ -555,7 +555,8 @@ def sync_clm(year: int) -> list[dict[str, Any]]:
         periods: list[dict[str, Any]],
         notes: str = "",
     ) -> None:
-        geom, centroid = simplify_geometry(feat.get("geometry"))
+        tol = 0.00008 if cat in ("vedado", "refugio") else 0.0004
+        geom, centroid = simplify_geometry(feat.get("geometry"), tolerance=tol)
         if not geom or not centroid:
             return
         prov = _format_clm_prov(prov_raw)
@@ -581,7 +582,7 @@ def sync_clm(year: int) -> list[dict[str, Any]]:
                     "needsPermit": needs_permit,
                     "permitType": permit_type,
                     "permitInfo": permit_info,
-                    "permitUrl": "https://www.castillalamancha.es/temas/medio-natural",
+                    "permitUrl": "https://cazaypesca.castillalamancha.es/licencias",
                     "minSizeCm": None,
                     "dailyQuota": 0 if mod == "sin_muerte" else None,
                     "baits": baits,
@@ -592,7 +593,7 @@ def sync_clm(year: int) -> list[dict[str, Any]]:
                     "periods": periods,
                     "notes": notes,
                     "sourceType": "gis_oficial",
-                    "officialInfoUrl": "https://www.castillalamancha.es/temas/medio-natural",
+                    "officialInfoUrl": "https://experience.arcgis.com/experience/3a66fd47d1db4310b6ef286dc94047c5",
                     "centroid": centroid,
                 },
             }

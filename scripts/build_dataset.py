@@ -109,10 +109,10 @@ def main() -> int:
             pr["sourceName"] = "IDENA WFS · Gobierno de Navarra (CAZAPE_Lin_AgRegEsp · 2026)"
             pr["sourceRawUrl"] = "https://geoportal.navarra.es/es/idena"
         elif cid == "castilla_la_mancha":
-            pr["sourceName"] = "ArcGIS Oficial JCCM · Consejería de Desarrollo Sostenible (Orden 20/2026)"
-            pr["sourceRawUrl"] = "https://castillalamancha.maps.arcgis.com/apps/webappviewer/index.html"
-            pr["officialInfoUrl"] = "https://www.castillalamancha.es/temas/medio-natural"
-            pr["permitUrl"] = "https://www.castillalamancha.es/temas/medio-natural"
+            pr["sourceName"] = "ArcGIS Oficial JCCM · Visor de Pesca CLM (Orden 20/2026)"
+            pr["sourceRawUrl"] = "https://cazaypesca.castillalamancha.es/visores"
+            pr["officialInfoUrl"] = "https://experience.arcgis.com/experience/3a66fd47d1db4310b6ef286dc94047c5"
+            pr["permitUrl"] = "https://cazaypesca.castillalamancha.es/licencias"
         elif cid == "madrid":
             pr["sourceName"] = "IDEM Madrid WFS + BOCM núm. 83 (Orden 815/2026)"
             pr["sourceRawUrl"] = "https://idem.comunidad.madrid/visor/?v=ambiental"
