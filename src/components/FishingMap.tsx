@@ -397,6 +397,7 @@ export function FishingMap({
             id: 'stretches-casing',
             type: 'line',
             source: 'stretches',
+            filter: ['!=', ['get', '_visualStatus'], 'vedado'],
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
               'line-color': '#ffffff',
@@ -409,6 +410,7 @@ export function FishingMap({
             id: 'stretches-line',
             type: 'line',
             source: 'stretches',
+            filter: ['!=', ['get', '_visualStatus'], 'vedado'],
             layout: {
               'line-cap': 'round',
               'line-join': 'round',
@@ -428,12 +430,37 @@ export function FishingMap({
                 '#65a30d',
                 'closed_weekday',
                 '#d97706',
-                'vedado',
-                '#dc2626',
                 '#64748b',
               ],
               'line-width': ['interpolate', ['linear'], ['zoom'], 5, 3.2, 8, 4.2, 11, 5.0, 14, 6.5],
               'line-opacity': ['match', ['get', '_status'], 'closed_season', 0.8, 0.98],
+            },
+          },
+          // Vedados y refugios en rojo visibles solo al acercar el mapa (minzoom 9.5)
+          {
+            id: 'stretches-vedado-casing',
+            type: 'line',
+            source: 'stretches',
+            minzoom: 9.5,
+            filter: ['==', ['get', '_visualStatus'], 'vedado'],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#ffffff',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9.5, 5.8, 12, 7.6, 14, 9.2],
+              'line-opacity': 0.85,
+            },
+          },
+          {
+            id: 'stretches-vedado-line',
+            type: 'line',
+            source: 'stretches',
+            minzoom: 9.5,
+            filter: ['==', ['get', '_visualStatus'], 'vedado'],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#dc2626',
+              'line-width': ['interpolate', ['linear'], ['zoom'], 9.5, 3.8, 12, 5.2, 14, 6.5],
+              'line-opacity': 0.96,
             },
           },
           // Delimitadores de inicio/fin de cada tramo al hacer zoom
@@ -442,6 +469,7 @@ export function FishingMap({
             type: 'circle',
             source: 'endpoints',
             minzoom: 9,
+            filter: ['!=', ['get', '_visualStatus'], 'vedado'],
             paint: {
               'circle-radius': ['interpolate', ['linear'], ['zoom'], 9, 2.6, 12, 4.5, 16, 6.5],
               'circle-color': '#ffffff',
@@ -465,13 +493,17 @@ export function FishingMap({
               ],
             },
           },
-          // Etiquetas prioritarias de Cotos, Permisos especiales y Vedados (desde zoom 7.5)
+          // Etiquetas prioritarias de Cotos y Permisos especiales (desde zoom 7.5)
           {
             id: 'stretches-labels-special',
             type: 'symbol',
             source: 'stretchLabels',
             minzoom: 7.5,
-            filter: ['!=', ['get', '_labelKind'], 'free'],
+            filter: [
+              'all',
+              ['!=', ['get', '_labelKind'], 'free'],
+              ['!=', ['get', '_labelKind'], 'vedado'],
+            ],
             layout: {
               'text-field': ['get', '_labelText'],
               'text-font': ['Noto Sans Bold'],
@@ -490,12 +522,34 @@ export function FishingMap({
                 '#5b21b6',
                 'permit',
                 '#6d28d9',
-                'vedado',
-                '#991b1b',
                 '#0f172a',
               ],
               'text-halo-color': '#ffffff',
               'text-halo-width': 2.4,
+              'text-halo-blur': 0.5,
+            },
+          },
+          // Etiquetas de Vedados y Refugios (visibles solo al hacer zoom)
+          {
+            id: 'stretches-labels-vedado',
+            type: 'symbol',
+            source: 'stretchLabels',
+            minzoom: 9.5,
+            filter: ['==', ['get', '_labelKind'], 'vedado'],
+            layout: {
+              'text-field': ['get', '_labelText'],
+              'text-font': ['Noto Sans Bold'],
+              'text-size': ['interpolate', ['linear'], ['zoom'], 9.5, 10, 12, 11.5, 14, 13],
+              'text-max-width': 12,
+              'text-variable-anchor': ['top', 'bottom', 'left', 'right'],
+              'text-radial-offset': 0.55,
+              'text-padding': 3,
+              'symbol-sort-key': ['get', '_labelSortKey'],
+            },
+            paint: {
+              'text-color': '#991b1b',
+              'text-halo-color': '#ffffff',
+              'text-halo-width': 2.2,
               'text-halo-blur': 0.5,
             },
           },
@@ -570,6 +624,20 @@ export function FishingMap({
             id: 'stretches-hit',
             type: 'line',
             source: 'stretches',
+            filter: ['!=', ['get', '_visualStatus'], 'vedado'],
+            layout: { 'line-cap': 'round', 'line-join': 'round' },
+            paint: {
+              'line-color': '#000000',
+              'line-width': 20,
+              'line-opacity': 0,
+            },
+          },
+          {
+            id: 'stretches-vedado-hit',
+            type: 'line',
+            source: 'stretches',
+            minzoom: 9.5,
+            filter: ['==', ['get', '_visualStatus'], 'vedado'],
             layout: { 'line-cap': 'round', 'line-join': 'round' },
             paint: {
               'line-color': '#000000',
@@ -588,6 +656,9 @@ export function FishingMap({
     });
 
     map.on('click', 'stretches-hit', (e) => {
+      if (map.queryRenderedFeatures(e.point, { layers: ['stretches-vedado-hit'] }).length > 0) {
+        return;
+      }
       const feats = e.features ?? [];
       if (feats.length === 0) return;
       let best = feats[0];
@@ -609,14 +680,27 @@ export function FishingMap({
       }
     });
 
-    map.on('mouseenter', 'stretches-hit', () => {
-      map.getCanvas().style.cursor = 'pointer';
-    });
-    map.on('mouseleave', 'stretches-hit', () => {
-      map.getCanvas().style.cursor = '';
+    map.on('click', 'stretches-vedado-hit', (e) => {
+      const id = e.features?.[0]?.properties?.id;
+      if (id) {
+        onSelectRef.current(String(id));
+      }
     });
 
-    for (const labelLayer of ['stretches-labels-special', 'stretches-labels-free'] as const) {
+    for (const hitLayer of ['stretches-hit', 'stretches-vedado-hit'] as const) {
+      map.on('mouseenter', hitLayer, () => {
+        map.getCanvas().style.cursor = 'pointer';
+      });
+      map.on('mouseleave', hitLayer, () => {
+        map.getCanvas().style.cursor = '';
+      });
+    }
+
+    for (const labelLayer of [
+      'stretches-labels-special',
+      'stretches-labels-vedado',
+      'stretches-labels-free',
+    ] as const) {
       map.on('click', labelLayer, (e) => {
         const feat = e.features?.[0];
         const id = feat?.properties?.id;
@@ -772,7 +856,7 @@ export function FishingMap({
               </li>
               <li className="flex items-center gap-2">
                 <span className="h-2 w-4 shrink-0 rounded-full bg-red-600" />
-                <span>Refugio / Tramo vedado</span>
+                <span>Refugio / Vedado (al hacer zoom)</span>
               </li>
             </ul>
           </div>
