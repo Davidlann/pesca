@@ -199,6 +199,26 @@ export function FishingMap({
   const [basemap, setBasemap] = useState<BasemapId>('ign');
   const [showLegend, setShowLegend] = useState(true);
 
+  const staticGeomMeta = useMemo(() => {
+    return features.map((f) => {
+      const ends = getStretchEndpoints(f.geometry);
+      const mid = getStretchMidpoint(f.geometry);
+      const { text, kind } = formatMapLabel(f.properties);
+      return {
+        feature: f,
+        id: f.properties.id,
+        ends,
+        mid,
+        labelText: text,
+        labelKind: kind,
+        spec: getCategorySpecificity(f.properties.category),
+        needsPermit: f.properties.needsPermit,
+        name: f.properties.name,
+        categoryCode: f.properties.categoryCode,
+      };
+    });
+  }, [features]);
+
   const enrichedGeoJson = useMemo(() => {
     const baseStatusOrder: Record<string, number> = {
       vedado: 0,
@@ -210,25 +230,24 @@ export function FishingMap({
     };
     return {
       type: 'FeatureCollection' as const,
-      features: features.map((f) => {
-        const status = evalMap.get(f.properties.id)?.status ?? 'closed_season';
-        const visualStatus = getVisualStatus(status, f.properties.needsPermit);
-        const spec = getCategorySpecificity(f.properties.category);
+      features: staticGeomMeta.map((m) => {
+        const status = evalMap.get(m.id)?.status ?? 'closed_season';
+        const visualStatus = getVisualStatus(status, m.needsPermit);
         const base = baseStatusOrder[status] ?? 1;
-        const sortKey = spec === 3 ? 20 : spec === 2 ? 10 + base : base;
+        const sortKey = m.spec === 3 ? 20 : m.spec === 2 ? 10 + base : base;
         return {
-          ...f,
+          ...m.feature,
           properties: {
-            ...f.properties,
+            ...m.feature.properties,
             _status: status,
             _visualStatus: visualStatus,
-            _specificity: spec,
+            _specificity: m.spec,
             _sortKey: sortKey,
           },
         };
       }),
     };
-  }, [features, evalMap]);
+  }, [staticGeomMeta, evalMap]);
 
   const endpointsGeoJson = useMemo(() => {
     const pts: Array<{
@@ -236,26 +255,25 @@ export function FishingMap({
       geometry: { type: 'Point'; coordinates: [number, number] };
       properties: { id: string; _status: string; _visualStatus: string };
     }> = [];
-    for (const f of features) {
-      const ends = getStretchEndpoints(f.geometry);
-      if (!ends) continue;
-      const st = evalMap.get(f.properties.id)?.status ?? 'closed_season';
-      const vs = getVisualStatus(st, f.properties.needsPermit);
+    for (const m of staticGeomMeta) {
+      if (!m.ends) continue;
+      const st = evalMap.get(m.id)?.status ?? 'closed_season';
+      const vs = getVisualStatus(st, m.needsPermit);
       pts.push(
         {
           type: 'Feature',
-          geometry: { type: 'Point', coordinates: ends[0] },
-          properties: { id: f.properties.id, _status: st, _visualStatus: vs },
+          geometry: { type: 'Point', coordinates: m.ends[0] },
+          properties: { id: m.id, _status: st, _visualStatus: vs },
         },
         {
           type: 'Feature',
-          geometry: { type: 'Point', coordinates: ends[1] },
-          properties: { id: f.properties.id, _status: st, _visualStatus: vs },
+          geometry: { type: 'Point', coordinates: m.ends[1] },
+          properties: { id: m.id, _status: st, _visualStatus: vs },
         }
       );
     }
     return { type: 'FeatureCollection' as const, features: pts };
-  }, [features, evalMap]);
+  }, [staticGeomMeta, evalMap]);
 
   const labelPointsGeoJson = useMemo(() => {
     const pts: Array<{
@@ -271,21 +289,18 @@ export function FishingMap({
         _labelSortKey: number;
       };
     }> = [];
-    for (const f of features) {
-      const mid = getStretchMidpoint(f.geometry);
-      if (!mid) continue;
-      const status = evalMap.get(f.properties.id)?.status ?? 'closed_season';
-      const spec = getCategorySpecificity(f.properties.category);
+    for (const m of staticGeomMeta) {
+      if (!m.mid) continue;
+      const status = evalMap.get(m.id)?.status ?? 'closed_season';
       const isOpen = isStatusOpen(status);
-      const { text, kind } = formatMapLabel(f.properties);
       const labelSortKey =
-        spec === 2
+        m.spec === 2
           ? isOpen
             ? 1
             : 3
-          : spec === 3
+          : m.spec === 3
             ? 2
-            : spec === 1
+            : m.spec === 1
               ? isOpen
                 ? 4
                 : 6
@@ -294,20 +309,20 @@ export function FishingMap({
                 : 7;
       pts.push({
         type: 'Feature',
-        geometry: { type: 'Point', coordinates: mid },
+        geometry: { type: 'Point', coordinates: m.mid },
         properties: {
-          id: f.properties.id,
-          name: f.properties.name,
-          categoryCode: f.properties.categoryCode,
+          id: m.id,
+          name: m.name,
+          categoryCode: m.categoryCode,
           _status: status,
-          _labelText: text,
-          _labelKind: kind,
+          _labelText: m.labelText,
+          _labelKind: m.labelKind,
           _labelSortKey: labelSortKey,
         },
       });
     }
     return { type: 'FeatureCollection' as const, features: pts };
-  }, [features, evalMap]);
+  }, [staticGeomMeta, evalMap]);
 
   const selectedEndpointsGeoJson = useMemo(() => {
     if (!selectedId) return { type: 'FeatureCollection' as const, features: [] };

@@ -85,6 +85,48 @@ function isAllowedOnWeekday(
   return false;
 }
 
+function probePeriodFrom(
+  p: FishingStretchProperties['periods'][number],
+  startCand: string,
+  limitIso: string,
+  holidaysSet: Set<string>,
+  best: string | null
+): string | null {
+  const hasWeekdays = p.allowedDaysSM.length > 0 || p.allowedDaysCM.length > 0;
+  if (hasWeekdays) {
+    let cur = startCand;
+    for (let i = 0; i < 7; i++) {
+      if (cur > limitIso || (best !== null && cur >= best)) break;
+      if (isDateInPeriod(cur, p.startDate, p.endDate)) {
+        const wd = parseIsoDate(cur).getDay();
+        const isHol = holidaysSet.has(cur);
+        if (
+          isAllowedOnWeekday(p.allowedDaysSM, p.holidaysSM, wd, isHol) ||
+          isAllowedOnWeekday(p.allowedDaysCM, p.holidaysCM, wd, isHol)
+        ) {
+          return cur;
+        }
+      }
+      cur = addDaysIso(cur, 1);
+    }
+  }
+  if (p.holidaysSM || p.holidaysCM) {
+    for (const holIso of holidaysSet) {
+      if (holIso < startCand || holIso > limitIso) continue;
+      if (best !== null && holIso >= best) continue;
+      if (!isDateInPeriod(holIso, p.startDate, p.endDate)) continue;
+      const wd = parseIsoDate(holIso).getDay();
+      if (
+        isAllowedOnWeekday(p.allowedDaysSM, p.holidaysSM, wd, true) ||
+        isAllowedOnWeekday(p.allowedDaysCM, p.holidaysCM, wd, true)
+      ) {
+        best = holIso;
+      }
+    }
+  }
+  return best;
+}
+
 function findNextOpenDate(
   stretch: FishingStretchProperties,
   fromIso: string,
@@ -96,24 +138,53 @@ function findNextOpenDate(
   }
   if (!stretch.periods || stretch.periods.length === 0) return null;
 
-  for (let offset = 1; offset <= maxDays; offset++) {
-    const candidate = addDaysIso(fromIso, offset);
-    const wd = parseIsoDate(candidate).getDay();
-    const isHol = holidaysSet.has(candidate);
-    for (const p of stretch.periods) {
-      if (!isDateInPeriod(candidate, p.startDate, p.endDate)) continue;
-      const sm = isAllowedOnWeekday(p.allowedDaysSM, p.holidaysSM, wd, isHol);
-      const cm = isAllowedOnWeekday(p.allowedDaysCM, p.holidaysCM, wd, isHol);
-      if (sm || cm) return candidate;
+  const tomorrowIso = addDaysIso(fromIso, 1);
+  const limitIso = addDaysIso(fromIso, maxDays);
+  const baseYear = Number(fromIso.slice(0, 4));
+  let best: string | null = null;
+
+  for (const p of stretch.periods) {
+    if (!p.startDate || !p.endDate) continue;
+    if (
+      p.allowedDaysSM.length === 0 &&
+      p.allowedDaysCM.length === 0 &&
+      !p.holidaysSM &&
+      !p.holidaysCM
+    ) {
+      continue;
+    }
+
+    if (isDateInPeriod(tomorrowIso, p.startDate, p.endDate)) {
+      best = probePeriodFrom(p, tomorrowIso, limitIso, holidaysSet, best);
+      continue;
+    }
+
+    const candidates: string[] = [];
+    if (p.startDate >= tomorrowIso && p.startDate <= limitIso && isDateInPeriod(p.startDate, p.startDate, p.endDate)) {
+      candidates.push(p.startDate);
+    }
+    const mdStart = p.startDate.slice(4);
+    for (const y of [baseYear, baseYear + 1]) {
+      const yCand = `${y}${mdStart}`;
+      if (yCand >= tomorrowIso && yCand <= limitIso && isDateInPeriod(yCand, p.startDate, p.endDate)) {
+        candidates.push(yCand);
+      }
+    }
+    candidates.sort();
+    for (const c of candidates) {
+      best = probePeriodFrom(p, c, limitIso, holidaysSet, best);
+      if (best !== null && best <= c) break;
     }
   }
-  return null;
+
+  return best;
 }
 
 export function evaluateStretchOnDate(
   stretch: FishingStretchProperties,
   isoDate: string,
-  holidaysSet: Set<string>
+  holidaysSet: Set<string>,
+  includeNextOpen = true
 ): StretchEvaluation {
   if (stretch.modality === 'vedado' || stretch.category === 'vedado' || stretch.category === 'refugio') {
     return {
@@ -131,7 +202,7 @@ export function evaluateStretchOnDate(
   const activePeriods = periods.filter((p) => isDateInPeriod(isoDate, p.startDate, p.endDate));
 
   if (activePeriods.length === 0) {
-    const nextOpen = findNextOpenDate(stretch, isoDate, holidaysSet);
+    const nextOpen = includeNextOpen ? findNextOpenDate(stretch, isoDate, holidaysSet) : null;
     return {
       status: 'closed_season',
       canKeepFish: false,
@@ -179,7 +250,7 @@ export function evaluateStretchOnDate(
     };
   }
 
-  const nextOpen = findNextOpenDate(stretch, isoDate, holidaysSet, 14);
+  const nextOpen = includeNextOpen ? findNextOpenDate(stretch, isoDate, holidaysSet, 14) : null;
   return {
     status: 'closed_weekday',
     canKeepFish: false,
@@ -222,7 +293,7 @@ export function evaluateStretch(
     const dayEvals = dates.map((d) => ({
       date: d,
       label: formatDateShortEs(d),
-      ev: evaluateStretchOnDate(stretch, d, holidaysSet),
+      ev: evaluateStretchOnDate(stretch, d, holidaysSet, false),
     }));
     const breakdown = dayEvals.map((x) => ({
       date: x.date,
@@ -274,22 +345,25 @@ export function evaluateStretch(
         headline: `Cerrado los ${total} días · Días inhábiles`,
         subline: 'En temporada, pero sin días hábiles en el periodo elegido',
         activePeriods: weekdayClosed.ev.activePeriods,
-        nextOpenDate: weekdayClosed.ev.nextOpenDate,
+        nextOpenDate: findNextOpenDate(stretch, dates[total - 1], holidaysSet, 14),
         dayBreakdown: breakdown,
       };
     }
 
+    const nextOpen = findNextOpenDate(stretch, dates[total - 1], holidaysSet);
     return {
       ...dayEvals[0].ev,
       headline: `Cerrado todo el periodo (${total} días)`,
+      subline: nextOpen ? `Próxima apertura: ${formatDayMonthEs(nextOpen)}` : 'Sin periodo hábil activo en este año',
+      nextOpenDate: nextOpen,
       dayBreakdown: breakdown,
     };
   }
 
   // Weekend mode: Saturday + Sunday around selected date
   const [sat, sun] = getNextWeekendDates(parseIsoDate(isoDate));
-  const evalSat = evaluateStretchOnDate(stretch, sat, holidaysSet);
-  const evalSun = evaluateStretchOnDate(stretch, sun, holidaysSet);
+  const evalSat = evaluateStretchOnDate(stretch, sat, holidaysSet, false);
+  const evalSun = evaluateStretchOnDate(stretch, sun, holidaysSet, false);
 
   const breakdown = [
     { date: sat, label: formatDateShortEs(sat), status: evalSat.status },
@@ -342,13 +416,16 @@ export function evaluateStretch(
       headline: 'Cerrado el finde · Días inhábiles',
       subline: 'En temporada, pero sin días hábiles ese fin de semana',
       activePeriods: evalSat.activePeriods.length ? evalSat.activePeriods : evalSun.activePeriods,
-      nextOpenDate: evalSun.nextOpenDate,
+      nextOpenDate: findNextOpenDate(stretch, sun, holidaysSet, 14),
       dayBreakdown: breakdown,
     };
   }
 
+  const nextOpen = findNextOpenDate(stretch, sun, holidaysSet);
   return {
     ...evalSat,
+    subline: nextOpen ? `Próxima apertura: ${formatDayMonthEs(nextOpen)}` : evalSat.subline,
+    nextOpenDate: nextOpen,
     dayBreakdown: breakdown,
   };
 }

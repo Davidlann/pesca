@@ -322,4 +322,31 @@ describe('weekend evaluation and filtering', () => {
       filterStretches(features, evalMap, { ...baseFilters, onlyOpen: true }, null)
     ).toHaveLength(0);
   });
+
+  it('finds next open date quickly across seasons and avoids lag on 31-day closed ranges', () => {
+    const s = makeStretch({
+      periods: [
+        {
+          label: 'Primavera',
+          startDate: '2026-04-01',
+          endDate: '2026-06-30',
+          modality: 'sin_muerte',
+          allowedDaysSM: [0, 6], // Solo sábados y domingos
+          holidaysSM: false,
+          allowedDaysCM: [],
+          holidaysCM: false,
+        },
+      ],
+    });
+    // 2026-04-01 is Wednesday; first weekend is Saturday 2026-04-04
+    const winter = evaluateStretchOnDate(s, '2026-01-15', HOLIDAYS);
+    expect(winter.status).toBe('closed_season');
+    expect(winter.nextOpenDate).toBe('2026-04-04');
+
+    // Full 31-day closed winter range evaluates cleanly with nextOpenDate
+    const winterRange = evaluateStretch(s, '2026-01-01', 'range', HOLIDAYS, '2026-01-31');
+    expect(winterRange.status).toBe('closed_season');
+    expect(winterRange.dayBreakdown).toHaveLength(31);
+    expect(winterRange.nextOpenDate).toBe('2026-04-04');
+  });
 });

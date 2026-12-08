@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { startTransition, useEffect, useMemo, useState } from 'react';
 import { List } from 'lucide-react';
 import { GlossaryBookIcon, OfficialSealIcon, RiverMapIcon } from './components/Icons';
 import type {
@@ -367,10 +367,13 @@ export function App() {
         selectedDate={selectedDate}
         rangeEndDate={rangeEndDate}
         dateMode={dateMode}
+        holidaysSet={holidaysSet}
         onSelectDate={(iso, mode, endIso) => {
-          setSelectedDate(iso);
-          setDateMode(mode);
-          if (endIso) setRangeEndDate(endIso);
+          startTransition(() => {
+            setSelectedDate(iso);
+            setDateMode(mode);
+            if (endIso) setRangeEndDate(endIso);
+          });
         }}
         onClose={() => setDateModalOpen(false)}
       />
